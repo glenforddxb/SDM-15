@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SDDE PowerPoint Walkthrough - Presentation Slides</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1e1e2e; color: #cdd6f4; margin: 40px; }
+        .slide { background: #313244; padding: 40px; border-radius: 12px; margin-bottom: 40px; border: 1px solid #45475a; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        .slide-num { float: right; font-weight: bold; color: #f38ba8; }
+        h1, h2 { color: #89b4fa; }
+        ul { line-height: 1.6; }
+        li { margin-bottom: 8px; }
+        .highlight { color: #a6e3a1; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Software Development Document Environment (SDDE)</h1>
+    <h2>Project Slide Walkthrough - Technical Overview</h2>
+    <hr style="border-color: #45475a;" />
+
+    <div class="slide">
+        <span class="slide-num">Slide 1 / 5</span>
+        <h2>1. Vision & Key Value Proposition</h2>
+        <ul>
+            <li>Unified, highly secure environment for managing software development artifacts (SDLC Phases 1 to 7).</li>
+            <li>Fully dynamic app branding to align with configurable business lines.</li>
+            <li>Advanced <span class="highlight">Local RAG AI</span> allowing offline semantic searches and instant analysis.</li>
+            <li>Dual Authentication: Integrated LDAP/AD with local fallback database & configurable MFA controls.</li>
+        </ul>
+    </div>
+
+    <div class="slide">
+        <span class="slide-num">Slide 2 / 5</span>
+        <h2>2. Decoupled Microservice Architecture</h2>
+        <ul>
+            <li><strong>Core Backend Gateway:</strong> Spring Boot 3.4.1 (Java 21 LTS), Spring Data JPA, Hibernate, RabbitMQ.</li>
+            <li><strong>Local AI Engine:</strong> Python Flask + Gunicorn, Docling document analyzer, and FAISS vector similarity index.</li>
+            <li><strong>Model Hub:</strong> Ollama hosting <code>llama3.2:latest</code> and <code>nomic-embed-text</code>.</li>
+            <li><strong>Frontend Interface:</strong> Vite + React + Material UI, responsive and themeable.</li>
+        </ul>
+    </div>
+
+    <div class="slide">
+        <span class="slide-num">Slide 3 / 5</span>
+        <h2>3. Local RAG Pipeline & Smart OCR Ingestion</h2>
+        <ul>
+            <li>Automatic polling via pluggable pickup handlers (Folder, SFTP, Queue, REST).</li>
+            <li>Malware protection using integrated ClamAV stream scanner.</li>
+            <li>Tesseract OCR handles scanned PDFs and screenshots.</li>
+            <li>Docling processes Word, Excel, PowerPoint, ZIP and extracts logical layout structures.</li>
+            <li>Vectors indexed in <span class="highlight">FAISS</span> to enable contextual semantic chat with detailed citations.</li>
+        </ul>
+    </div>
+
+    <div class="slide">
+        <span class="slide-num">Slide 4 / 5</span>
+        <h2>4. Advanced Compliance Scoring Dashboard</h2>
+        <ul>
+            <li>Automatic document validation checks for key content sections.</li>
+            <li><strong>Metrics Engine:</strong> Generates immediate ratings for quality, risk, compliance and duplicate detection.</li>
+            <li>Shows similar historic project architectures to eliminate design duplication.</li>
+            <li>Highlights missing requirements across all SDLC stages on real-time dashboards.</li>
+        </ul>
+    </div>
+
+    <div class="slide">
+        <span class="slide-num">Slide 5 / 5</span>
+        <h2>5. Enterprise Security & Audit Compliance</h2>
+        <ul>
+            <li><strong>Granular RBAC:</strong> Maker, Checker, Approver, Viewer, Auditor roles.</li>
+            <li><strong>Strict Audit Logging:</strong> Spring AOP captures all activities, detailing actors, IPs, file names, operations, and exact value deltas.</li>
+            <li><strong>Secure Access Controls:</strong> Account lockout, periodic password expiry, and HTTPS-ready profiles.</li>
+        </ul>
+    </div>
+</body>
+</html>

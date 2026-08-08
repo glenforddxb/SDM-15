@@ -1,0 +1,19 @@
+# Target directories
+target/
+**/target/
+
+# Python Cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Node dependencies
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# IDE files
+.idea/
+.vscode/
+*.iml

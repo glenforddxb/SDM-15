@@ -1,0 +1,21 @@
+Config Key,Default Value,Description,Category
+application.name,Software Development Document Environment,Determines the dynamic application name displayed in the UI,Branding
+ui.theme,dark,Primary display mode (light / dark),Branding
+ldap.enabled,false,Toggle whether LDAP/Active Directory is active,Authentication
+ldap.url,ldap://localhost:389,LDAP server address,Authentication
+ldap.base-dn,dc=cth\,dc=com,Base DN used for LDAP lookups,Authentication
+mfa.enabled,false,Toggle whether multi-factor authentication (MFA) is active globally,Authentication
+mfa.channel,EMAIL,Target channel for MFA codes (EMAIL / SMS),Authentication
+clamav.host,localhost,Hostname of ClamAV daemon,Security
+clamav.port,3310,Socket port of ClamAV daemon,Security
+ai.ollama.host,http://localhost:11434,Target connection endpoint of Ollama server,Artificial Intelligence
+ai.model.chat,llama3.2:latest,Chat model name,Artificial Intelligence
+ai.model.embedding,nomic-embed-text,Vector embedding model name,Artificial Intelligence
+pickup.folder.enabled,true,Enables automatic disk-based folder pickup handler,Ingestion
+pickup.folder.path,/tmp/sdde-pickup,Absolute server target directory for manual file ingestion,Ingestion
+pickup.poll-rate,10000,Polling rate (in milliseconds) for active handlers,Ingestion
+workflow.auto-approve,false,Enables immediate approval bypassing Checker / Approver stages,Workflow
+notifications.enabled,true,Globally toggle SMS and Email notifications,Notifications
+database.engine,PostgreSQL,Primary relational storage engine target,Storage
+s3.endpoint,http://localhost:9000,MinIO / S3 Object storage server URL,Storage
+elasticsearch.host,localhost,Elasticsearch server hostname,Storage

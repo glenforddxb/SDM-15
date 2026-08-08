@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Software Development Document Environment (SDDE) - Full System Manual</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; line-height: 1.6; max-width: 800px; margin: 40px auto; color: #111; }
+        h1 { text-align: center; font-size: 28px; margin-top: 40px; text-transform: uppercase; }
+        h2 { border-bottom: 2px solid #222; font-size: 20px; margin-top: 30px; padding-bottom: 5px; }
+        h3 { font-size: 16px; margin-top: 20px; }
+        p, li { text-align: justify; }
+        .toc { background: #f9f9f9; padding: 20px; border: 1px solid #ccc; margin: 20px 0; }
+        .toc ul { list-style: none; padding-left: 0; }
+        .toc li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Software Development Document Environment (SDDE)</h1>
+    <h3 style="text-align: center; font-weight: normal; font-style: italic;">Complete Enterprise Integration & Administration Manual</h3>
+    <hr />
+
+    <div class="toc">
+        <h3>Table of Contents</h3>
+        <ul>
+            <li>1. Scope and Architectural Goals</li>
+            <li>2. Core Domain Mapping & Entities</li>
+            <li>3. Multi-Factor Security Implementation</li>
+            <li>4. Dynamic Strategy pickup Engine</li>
+            <li>5. Local RAG Strategy & Orchestration</li>
+        </ul>
+    </div>
+
+    <h2>1. Scope and Architectural Goals</h2>
+    <p>
+        The Software Development Document Environment (SDDE) provides a highly configurable framework designed to simplify, govern, and audit engineering deliverables across seven key Software Development Lifecycle (SDLC) phases. By executing local AI evaluations, SDDE minimizes manual compliance overhead, identifies quality/compliance gaps early, detects design duplicates, and protects IP by processing all files entirely offline within the private cloud perimeter.
+    </p>
+
+    <h2>2. Core Domain Mapping & Entities</h2>
+    <p>
+        The system relies on a unified, ANSI-SQL compliant relational database layout. Key tables track user profiles, password expiration metrics, login failure histories, document schemas, and AI recommendations. Document versions are strictly audited using sequence-generated document codes that auto-increment based on the assigned application prefix (e.g. <code>ABC-P101</code>) and phase mapping.
+    </p>
+
+    <h2>3. Multi-Factor Security Implementation</h2>
+    <p>
+        Security is implemented through a robust Spring Security architecture. Database credentials are encrypted via BCrypt. MFA authentication can be toggled using administrative switches. When active, successful authentication requires users to complete a secondary verification step using a temporary authorization token (TOTP, Email, or SMS). Repeated authentication failures prompt immediate lockout of the offending profile.
+    </p>
+
+    <h2>4. Dynamic Strategy Ingestion Engine</h2>
+    <p>
+        In order to support diverse ingestion channels, SDDE utilizes the Strategy Pattern. Built-in pollers support filesystem folders, remote SFTP servers, RabbitMQ queues, and REST API submissions. New handlers can be registered dynamically by implementing the core Strategy interface. All inbound files are scanned for malware using the integrated ClamAV daemon prior to parsing.
+    </p>
+
+    <h2>5. Local RAG Strategy & Orchestration</h2>
+    <p>
+        The Local RAG pipeline is orchestrated by a dedicated Python microservice. Upon receiving an ingestion trigger, the service parses document layouts using the Docling package, performs OCR via pytesseract, and converts chunks into embeddings via the <code>nomic-embed-text</code> model. Chunks and vectors are persisted inside local FAISS files, while the core Spring Boot service caches metrics, summaries, and risk indexes inside the main relational database.
+    </p>
+</body>
+</html>

@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  # 1. Primary DB (PostgreSQL compatibility configured as default)
+  postgres:
+    image: postgres:16-alpine
+    container_name: sdde-postgres
+    environment:
+      POSTGRES_DB: sddedb
+      POSTGRES_USER: sa
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Ingestion Messaging Broker
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: sdde-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  # 3. Secure Anti-Virus Scanner
+  clamav:
+    image: clamav/clamav:latest
+    container_name: sdde-clamav
+    ports:
+      - "3310:3310"
+
+  # 4. Object Storage Service (S3 Compatible API)
+  minio:
+    image: minio/minio:latest
+    container_name: sdde-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: rootuser
+      MINIO_ROOT_PASSWORD: rootpassword
+    command: server /data --console-address ":9001"
+
+  # 5. Full-Text Search Engine
+  elasticsearch:
+    image: elasticsearch:8.11.1
+    container_name: sdde-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+
+  # 6. Local AI & RAG Microservice
+  ai-service:
+    build: ./ai-service
+    container_name: sdde-ai-service
+    ports:
+      - "5000:5000"
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    depends_on:
+      - clamav
+
+  # 7. Enterprise Spring Boot Core App
+  backend:
+    build: ./backend
+    container_name: sdde-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/sddedb
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=password
+      - AI_SERVICE_URL=http://ai-service:5000
+    depends_on:
+      - postgres
+      - rabbitmq
+      - minio
+      - elasticsearch
+
+  # 8. Web React Frontend Client
+  frontend:
+    build: ./frontend
+    container_name: sdde-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

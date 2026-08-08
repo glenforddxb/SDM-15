@@ -1,0 +1,9 @@
+flask
+gunicorn
+requests
+faiss-cpu
+sentence-transformers
+pytesseract
+clamd
+numpy
+werkzeug
